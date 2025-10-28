@@ -1,0 +1,99 @@
+Compilerbau Blatt 2
+
+Aufgabe 2.1 PDA
+
+(Eine Png mit einer Zeichnung liegt in Github mit drinne)
+
+Der PDA würde anfangen mit:
+
+Er geht erstmal in den Startzustand mit einem # im Stack.
+Dann liest er so viele a´s ein wie es gibt und speichert für jedes a ein A in den stack.
+Wenn er dann ein b einliest ignoriert er den Stack.
+Sobald er dann c´s einliest entfernt er 2A´s pro c im Stack.
+So würde eingaben wie "aaaabcc" funktionieren.
+
+Bei den Beispielen: bcaba und bccac würde beim Automaten ein Fehler auftreten.
+
+sobald er b einliest ignoriert er den Stack, jedoch folgt darauf ein c, was dann bedeutet dass er A´s entfernen muss was nicht möglcih wäre.
+Dies gilt für beide Beispiele
+
+Aufgabe 2.2 
+
+Der PDA in der Aufgabe ist nicht deterministisch, da man in q3 zwei Übergänge gibt mit gleichen eingaben. Das heißt der Automat muss hier
+logischerweise sich entscheiden, welche "Weg" am sinnvollsten ist.
+
+(Die Zeichnung ist in Github unter Aufgabe2.png oder so)
+
+Die Sprache die er akzeptiert ist z.B: aabbbcccdd, d.h es sind genauso viele a´s wie d´s und das selbe für b und c
+
+7 Tupel M = (Q,Σ,Γ,δ,q0​,Z0​,F), mit:
+
+Q = {z0,z1,z2,z3,z4}
+
+Σ =  {a,b,c,}
+
+Γ =  {A,B,#}
+q0 = z0
+Z0 = #
+F = {z4}
+
+
+Aufgabe 2.3
+
+
+Mit der gezeigten Grammmatik kann man alle möglichen if - else Strukturen bauen, also 
+sätze wie if . . . dann . . . else . . .
+
+und ja die Grammatik kann mehrdeuti seihen, da unklar ist ob die else Anweisung zum inneren oder äußeren if gehört, dies kann unterschieden werden.
+
+
+Aufgabe 2.4
+
+Erstmal teilen wir die Sprache auf in 2 Teile
+
+L₁ = { aⁱ bⁱ c }* → i = j
+
+L₂ = { a bʲ cʲ }* → j = k
+
+
+
+L1 = {a^i b^j c^k} -> i=j also gleich viele a wie b und c beliebig
+
+L2 = {a^i b^j c^k} -> j=k also gleich viele b wie c und a beliebig
+
+Grammatik:
+
+Für L1
+
+S1 -> a S1 b | C
+C -> c c | Epsilon
+
+L2
+
+S2 -> a S2 | B
+B -> b B c | Epsilon
+
+daraus  folgt : L = L1 und L 2
+
+L : 
+
+S -> S1|S2
+
+
+S1 -> a S1 b | C
+C -> c c | Epsilon
+
+S2 -> a S2 | B
+B -> b B c | Epsilon
+
+
+Ist sie mehrdeutig? Ja ist sie weil das Bsp aabbcc oder aaabbbccc über beide Arten (S1 und S2) erzeugt werden kann.
+
+
+PDA Zeichnung als Aufgabe3.png in Github 
+(ich habe 2 PDA also nichtdetmerministisch)
+
+
+
+
+
